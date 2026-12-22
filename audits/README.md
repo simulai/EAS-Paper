@@ -15,9 +15,10 @@ mathematics stated in code and paper is valid (L2), and whether
 the code proves the propositions stated in the paper (L3).
 Principal findings: the EasLean4 project in this repository builds
 successfully under Lean 4.7.0 with zero `sorry` and one explicit
-axiom, which is eliminable; proposition-level correspondence with
-the paper is established only at the T0/T1 mathematical core and
-the T6 definitions; the paper's T5 argument does not establish its
+axiom, which is eliminable; proposition-level correspondence is
+established only for the mathematical cores of T0 and T1. T6 has
+definitional correspondence, but its theorem does not establish
+the proposition stated in the paper; the paper's T5 argument does not establish its
 three conditions; and no Phase 7 material was located within the
 audited scope. The whole-chain verification claim is therefore
 stronger than the evidence supports. Reports are drafts (DRAFT)
@@ -87,10 +88,10 @@ inaccurate: `Classical.choice` is among the dependencies.
 | T3 | Definitional statement; no substantive derivation | correspondence |
 | T4 | Different proposition: code proves a compression fixed-point result, one of the paper's three conditions | correspondence |
 | T4.2 | No code counterpart; as T5's supporting lemma its proof chain does not hold; not independently audited as a whole | T5 audit |
-| T5a | Code and paper are different propositions (joint injectivity ⇒ determinacy vs. necessary existence of three streams). Paper argument: none of the three conditions validly derived; condition 2 rests on a false implication (conditional mutual information zero does not imply functional dependence; independent noise is a counterexample); ε, probability structure, parameterization, and "persistent adaptation" undefined; roles presupposed — definitional circle. Classified as architectural claim | T5 audit |
+| T5a | Code and paper are different propositions (joint injectivity ⇒ determinacy vs. necessary existence of three streams). Paper argument: none of the three conditions validly derived; condition 2 rests on a false implication (zero conditional mutual information establishes conditional independence, not functional dependence; an independent-noise construction provides a counterexample to the claimed implication); ε, probability structure, parameterization, and "persistent adaptation" undefined; roles presupposed — definitional circle. Classified as architectural claim | T5 audit |
 | T5b | No code counterpart. χ ≥ 3 is a definitional consequence conditional on T5a; χ_min = 3 unproved and in conflict with the current definition of χ; time-scale separation asserted, not derived. Architectural claim | T5 audit |
 | T6 | Definitions correspond; theorem is a different proposition | correspondence |
-| T7 | Paper: arithmetic layer valid, definitional layer unproved (`predictionError`, `compressionCost` stipulated). Code: the bound `hf₁` is assumed, i.e. premise substituted for the conclusion. Recovery proof (scratch, this directory) derives `cognitiveLoss m n ≤ m * m` and the intelligence bound from the definitions, depending only on `propext`; scope limited to the defined quantities | T7/Phase 7 audit |
+| T7 | Paper: arithmetic layer valid, definitional layer unproved (`predictionError`, `compressionCost` stipulated). Code: the bound `hf₁` is assumed, i.e. premise substituted for the conclusion. Recovery proof (scratch, this directory) derives `cognitiveLoss m n ≤ m * m` and the intelligence bound from the definitions, depending only on `propext`; the recovery establishes the arithmetic bound for the stipulated loss definitions; it does not establish that those definitions adequately model cognitive loss | T7/Phase 7 audit |
 | Bridge B | "Not full" holds under current definitions; "faithful" has a proof gap and a counterexample (compatibility constrains only the image of `f₁`; off-image freedom remains), plus a well-definedness defect (`P*_f` need not sum to 1 when `f` is not surjective). No code counterpart | T7/Phase 7 audit |
 | Phase 7 | Not located: full-text search of both public repositories finds Phase 1–5 material, no Phase 7 statement, code, or plan, and no "essentially surjective" claim | T7/Phase 7 audit |
 | TwoStream file | `T5_TwoStream_Impossibility.lean` (EAS-ML-Foundation) does not compile (two unsolved goals, one unknown tactic) and states a different proposition from paper T5; accounted separately from `EasLean4/T5.lean`, which compiles | T5 audit |
@@ -109,8 +110,9 @@ identified per claim.
   is available: the EasLean4 build at the audited commit; zero
   `sorry`; axiom eliminability (scratch); T0/T1 mathematical
   cores; the T7 defined-quantity bound (scratch).
-- **Audited / Downgraded** — checked, with evidence weaker than
-  the original wording or a defect identified: whole-chain
+- **Audited / Downgraded** — the original claim has been
+  examined, but the available evidence does not support its
+  original wording, or a definite defect was identified: whole-chain
   verification claim; "no classical choice"; T2 (weaker lemma);
   T3 (definitional); T4, T5a, T6 (different proposition); T5b
   (no code, definitional conflict); T7 as originally coded (bound

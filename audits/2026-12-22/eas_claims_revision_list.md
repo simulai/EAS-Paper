@@ -181,3 +181,27 @@ C7/C9 must not be written blanketly as "unverified": parts of the core derivatio
 > require correction before the claim can be retained.
 
 Counting discipline: downgrading C7/C9 to architecture claims does not automatically add to any new failure count; C8's mathematical problem is not equivalent to the research direction being without value. Four categories are distinguished: proposition failure / proof failure / definition failure / missing evidence; this reconciliation supports only a downgrade of the current arguments and evidence grades, and does not negate the related architectural ideas themselves.
+
+## Erratum (2026-12-23): root T5 file compiles; three artifacts
+
+Line 55 above states that the standalone
+`T5_TwoStream_Impossibility.lean` at the repository root "is
+outside the build and fails to compile". "Outside the build"
+is correct; "fails to compile" is **incorrect** for
+`simulai/EAS-Paper/T5_TwoStream_Impossibility.lean` (163 lines,
+SHA256 `c0d529db88c750b96160a6298126ed582aabc90a9135e6e330cbcf66c683cf1b`),
+which compiles standalone under Lean 4.7.0 (`lean
+T5_TwoStream_Impossibility.lean`, exit 0, zero `sorry`) but is
+not in `lake build` or CI coverage. The compilation failure
+belongs to the different same-named file
+`simulai/EAS-ML-Foundation/T5_TwoStream_Impossibility.lean`
+(183 lines, SHA256
+`ec92b181dc01fd61c524cf5f757afa98067a73104c160f0228583c7a5048adbc`,
+exit 1). `simulai/EAS-Paper/EasLean4/T5.lean` (219 lines,
+SHA256 `592c839beac912c739ab97c304f15d43151ce7336b4661e88637b2aa108805f6`)
+compiles within `lake build` and CI. Full artifact table and
+the L2 unused-assumption observation (`hm`, `hInd` not used by
+the proof terms) are recorded in the erratum appended to
+`../2026-12-21/eas_paper_verification.md`. No disposition in
+this list changes; the zero-`sorry` claim's scope remains
+`EasLean4/` as originally qualified.

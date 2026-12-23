@@ -31,7 +31,12 @@ repository source or paper text was modified during the audit.
 paper `EAS-Single-Axiom-Foundation.md`; Lean project `EasLean4/`,
 1,755 lines in ten files, T7 code located in `T6.lean`) and
 `simulai/EAS-ML-Foundation` at commit `209849ad` (related papers;
-standalone file `T5_TwoStream_Impossibility.lean`). Toolchain:
+standalone file `EAS-ML-Foundation/T5_TwoStream_Impossibility.lean`).
+This repository also contains a different standalone file,
+`EAS-Paper/T5_TwoStream_Impossibility.lean` (163 lines), which
+compiles independently but is outside `lake build` and CI; see
+the erratum of 2026-12-23 appended to
+`2026-12-21/eas_paper_verification.md`. Toolchain:
 Lean 4.7.0, as pinned in `lean-toolchain`.
 
 **Levels.** Findings are reported at three non-substitutable
@@ -94,7 +99,7 @@ inaccurate: `Classical.choice` is among the dependencies.
 | T7 | Paper: arithmetic layer valid, definitional layer unproved (`predictionError`, `compressionCost` stipulated). Code: the bound `hf₁` is assumed, i.e. premise substituted for the conclusion. Recovery proof (scratch, this directory) derives `cognitiveLoss m n ≤ m * m` and the intelligence bound from the definitions, depending only on `propext`; the recovery establishes the arithmetic bound for the stipulated loss definitions; it does not establish that those definitions adequately model cognitive loss | T7/Phase 7 audit |
 | Bridge B | "Not full" holds under current definitions; "faithful" has a proof gap and a counterexample (compatibility constrains only the image of `f₁`; off-image freedom remains), plus a well-definedness defect (`P*_f` need not sum to 1 when `f` is not surjective). No code counterpart | T7/Phase 7 audit |
 | Phase 7 | Not located: full-text search of both public repositories finds Phase 1–5 material, no Phase 7 statement, code, or plan, and no "essentially surjective" claim | T7/Phase 7 audit |
-| TwoStream file | `T5_TwoStream_Impossibility.lean` (EAS-ML-Foundation) does not compile (two unsolved goals, one unknown tactic) and states a different proposition from paper T5; accounted separately from `EasLean4/T5.lean`, which compiles | T5 audit |
+| TwoStream files | Three artifacts, accounted separately (erratum 2026-12-23): `EasLean4/T5.lean` compiles in `lake build`/CI; `EAS-Paper/T5_TwoStream_Impossibility.lean` (163 lines) compiles standalone, outside `lake build`/CI, with `hm`/`hInd` unused by the proof terms; `EAS-ML-Foundation/T5_TwoStream_Impossibility.lean` (183 lines) does not compile (two unsolved goals, one unknown tactic). All state a different proposition from paper T5 | T5 audit; erratum in verification report |
 
 **Derivation chain.** Theorem names cover T0–T7; proposition
 coverage does not. Several modules import only `Basic`, not

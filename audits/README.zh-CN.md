@@ -23,7 +23,12 @@ DRAFT，记录证据与推理供独立复核；审计未修改任何仓库源码
 `EAS-Single-Axiom-Foundation.md`；Lean 项目 `EasLean4/`，
 十个文件 1,755 行，T7 代码位于 `T6.lean`）与
 `simulai/EAS-ML-Foundation` commit `209849ad`（相关论文；
-独立文件 `T5_TwoStream_Impossibility.lean`）。工具链 Lean
+独立文件 `EAS-ML-Foundation/T5_TwoStream_Impossibility.lean`）。
+本仓库另有一份不同的独立文件
+`EAS-Paper/T5_TwoStream_Impossibility.lean`（163 行），可独立
+编译但不在 `lake build` 与 CI 覆盖内；见
+`2026-12-21/eas_paper_verification.md` 所附 2026-12-23 勘误。
+工具链 Lean
 4.7.0，由 `lean-toolchain` 锁定。
 
 **层级。** 结论按三个不可互替的层级报告：
@@ -76,7 +81,7 @@ A1 与 T0–T7 的论文陈述与代码陈述；(iii) 对论文主要主张
 | T7 | 论文算术层成立、定义层未证（`predictionError`、`compressionCost` 为直接规定）。代码将上界 `hf₁` 作为假设，前提替换待证内容。恢复证明（scratch，本目录）由定义推出 `cognitiveLoss m n ≤ m * m` 及智能上界，仅依赖 `propext`；恢复证明建立的是所规定损失定义下的算术上界，不建立这些定义是否恰当刻画认知损失 | T7/Phase 7 审计 |
 | Bridge B | 现定义下 not full 成立；faithful 证明有缺口且可构造反例（兼容条件仅约束 `f₁` 像，像外自由度未定），另有良定义缺陷（`f` 非满射时 `P*_f` 总和可不为 1）。无代码对应 | T7/Phase 7 审计 |
 | Phase 7 | 未定位：两公开仓库全文检索只有 Phase 1–5 材料，无 Phase 7 陈述、代码或计划条目，无 essentially surjective 声称 | T7/Phase 7 审计 |
-| TwoStream 文件 | `T5_TwoStream_Impossibility.lean`（EAS-ML-Foundation）编译失败（两处 unsolved goals、一处 unknown tactic），命题与论文 T5 不同；与可编译的 `EasLean4/T5.lean` 分开记账 | T5 审计 |
+| TwoStream 文件 | 三份工件分开记账（2026-12-23 勘误）：`EasLean4/T5.lean` 在 `lake build`/CI 内编译通过；`EAS-Paper/T5_TwoStream_Impossibility.lean`（163 行）独立编译通过、不在 `lake build`/CI 内，`hm`/`hInd` 未被证明项使用；`EAS-ML-Foundation/T5_TwoStream_Impossibility.lean`（183 行）编译失败（两处 unsolved goals、一处 unknown tactic）。三者命题均与论文 T5 不同 | T5 审计；核查报告勘误 |
 
 **推导链。** 定理命名覆盖 T0–T7，命题覆盖不然。多个模块
 只 import `Basic` 不 import `Axiom`，代码中不存在
